@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alegra - Recolección de Feedback</title>
+    <!-- SEO Best Practices -->
+    <meta name="description"
+        content="Formulario de recolección de retroalimentación para los productos de Alegra. Cuéntanos tu experiencia.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2b5cff;
+            --primary-hover: #1b45d5;
+            --bg-color: #f7f9fa;
+            --card-bg: #ffffff;
+            --text-main: #1d2129;
+            --text-muted: #86909c;
+            --border-color: #e5e6eb;
+            --success: #00b42a;
+            --error: #f53f3f;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 520px;
+            padding: 48px;
+            transform: translateY(0);
+            animation: slideUp 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #1d2129, #2b5cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-main);
+            transition: color 0.2s ease;
+        }
+
+        .form-group:focus-within label {
+            color: var(--primary);
+        }
+
+        .optional-badge {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-left: 6px;
+            padding: 2px 6px;
+            background: #f2f3f5;
+            border-radius: 4px;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #fafafa;
+            transition: var(--transition);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        /* Custom select arrow */
+        select {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2386909c" viewBox="0 0 16 16"><path d="M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 40px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.5;
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: #d5d6db;
+            background-color: #fff;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(43, 92, 255, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, #436bff 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(43, 92, 255, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(43, 92, 255, 0.5);
+            background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 10px rgba(43, 92, 255, 0.4);
+        }
+
+        /* Spinner for loading state */
+        .spinner {
+            display: none;
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-submit.loading {
+            background: var(--text-muted);
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        .btn-submit.loading .spinner {
+            display: block;
+        }
+
+        .btn-submit.loading .text {
+            display: none;
+        }
+
+        /* Status message */
+        .status-msg {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        .status-msg.success {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status-msg.error {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Decoration elements */
+        .decoration-1 {
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(43, 92, 255, 0.08) 0%, rgba(43, 92, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .decoration-2 {
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(43, 92, 255, 0.05) 0%, rgba(43, 92, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="decoration-1"></div>
+        <div class="decoration-2"></div>
+        <div class="content-wrapper">
+            <header class="header">
+                <h1>Tu opinión nos importa</h1>
+                <p>Ayúdanos a mejorar nuestros productos para ti. Tus ideas son el motor de nuestra innovación.</p>
+            </header>
+
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre <span class="optional-badge">Opcional</span></label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez">
+                </div>
+
+                <div class="form-group">
+                    <label for="producto">Producto <span style="color:var(--error); margin-left:2px;">*</span></label>
+                    <select id="producto" name="producto" required>
+                        <option value="" disabled selected>Selecciona el producto a calificar</option>
+                        <option value="Alegra POS">Alegra POS</option>
+                        <option value="Alegra Contabilidad">Alegra Contabilidad</option>
+                        <option value="Alegra Nómina">Alegra Nómina</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentario">Comentario o Sugerencia <span
+                            style="color:var(--error); margin-left:2px;">*</span></label>
+                    <textarea id="comentario" name="comentario"
+                        placeholder="¿Qué deberíamos mejorar o qué te encantó de tu experiencia?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="text">Enviar Feedback</span>
+                    <div class="spinner"></div>
+                </button>
+
+                <div id="statusMessage" class="status-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('submitBtn');
+            const statusMsg = document.getElementById('statusMessage');
+
+            const nombre = document.getElementById('nombre').value;
+            const producto = document.getElementById('producto').value;
+            const comentario = document.getElementById('comentario').value;
+
+            // Reemplaza esta URL con la ruta pública generada por Google Apps Script "Implementar como web app"
+            const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby3jK3-IXcmV6Lm211wlP2UW-wGmQpAUNdFlHesyhKKS5wbO90BKuT2ZsVcEo5HuOvVgg/exec';
+
+            if (APP_SCRIPT_URL === 'REEMPLAZAR_CON_TU_URL_DE_APPS_SCRIPT_PRODUCIDA') {
+                statusMsg.className = 'status-msg error';
+                statusMsg.textContent = 'Configuración incompleta: Por favor, agrega la URL de tu Google Apps Script en el código HTML.';
+                return;
+            }
+
+            // Cambiar estado visual a cargando
+            btn.classList.add('loading');
+            statusMsg.className = 'status-msg';
+
+            const payload = {
+                nombre: nombre,
+                producto: producto,
+                comentario: comentario
+            };
+
+            try {
+                // Se utiliza mode: 'no-cors' dado que la petición se envia a un origen cruzado de Google
+                // que direcciona de nuevo. El request viaja y los datos llegan correctamente a Sheets.
+                await fetch(APP_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById('feedbackForm').reset();
+                statusMsg.className = 'status-msg success';
+                statusMsg.textContent = '¡Gracias! Tu feedback ha sido enviado con éxito y está siendo analizado por nuestra IA.';
+
+            } catch (error) {
+                console.error('Error:', error);
+                statusMsg.className = 'status-msg error';
+                statusMsg.textContent = 'Hubo un error de conexión al enviar. Por favor, intenta de nuevo más tarde.';
+            } finally {
+                btn.classList.remove('loading');
+
+                setTimeout(() => {
+                    if (statusMsg.className.includes('success')) {
+                        statusMsg.className = 'status-msg';
+                        setTimeout(() => statusMsg.style.display = 'none', 400); // Transition timeout
+                    }
+                }, 6000);
+            }
+        });
+    </script>
+</body>
+
+</html>
